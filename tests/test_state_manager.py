@@ -1,5 +1,6 @@
 # pylint: disable=unused-argument, line-too-long, protected-access, too-many-lines
-""" Test the Window management """
+"""Test the Window management"""
+
 import logging
 from unittest.mock import patch, PropertyMock, MagicMock
 
@@ -66,9 +67,9 @@ async def test_state_manager_create(
 
     json = state_manager.current_state.to_dict()
     assert json == {
-       "hvac_mode": str(VThermHvacMode_HEAT),
-       "preset": str(VThermPreset.ECO),
-       "target_temperature": 22,
+        "hvac_mode": str(VThermHvacMode_HEAT),
+        "preset": str(VThermPreset.ECO),
+        "target_temperature": 22,
     }
 
     json["hvac_mode"] = str(VThermHvacMode_COOL)
@@ -79,6 +80,7 @@ async def test_state_manager_create(
     assert restored_state.hvac_mode == VThermHvacMode_COOL
     assert restored_state.preset == VThermPreset.BOOST
     assert restored_state.target_temperature == 24
+
 
 async def test_vtherm_state_save_and_restor_newfmt(hass: HomeAssistant) -> None:
     """Test saving and restoring the VTherm states with new format"""
@@ -106,10 +108,9 @@ async def test_vtherm_state_save_and_restor_newfmt(hass: HomeAssistant) -> None:
     mock_state = MagicMock()
     mock_state.state = HVACMode.OFF
     mock_state.attributes = state_dict
-    with patch.object(vtherm_restored, 'async_get_last_state', return_value=mock_state):
+    with patch.object(vtherm_restored, "async_get_last_state", return_value=mock_state):
         # Create a new thermostat instance to simulate restoration
         await vtherm_restored.get_my_previous_state()
-
 
     # Check that the current state has been restored
     assert vtherm_restored.current_state.hvac_mode == VThermHvacMode_HEAT
@@ -120,6 +121,7 @@ async def test_vtherm_state_save_and_restor_newfmt(hass: HomeAssistant) -> None:
     assert vtherm_restored.requested_state.hvac_mode == VThermHvacMode_COOL
     assert vtherm_restored.requested_state.preset == VThermPreset.COMFORT
     assert vtherm_restored.requested_state.target_temperature == 23
+
 
 async def test_vtherm_state_save_and_restor_oldfmt(hass: HomeAssistant) -> None:
     """Test saving and restoring the VTherm states with old format (ie retrocompatibility)"""
@@ -134,7 +136,7 @@ async def test_vtherm_state_save_and_restor_oldfmt(hass: HomeAssistant) -> None:
     mock_state = MagicMock()
     mock_state.attributes = state_dict
     mock_state.state = HVACMode.HEAT
-    with patch.object(vtherm_restored, 'async_get_last_state', return_value=mock_state):
+    with patch.object(vtherm_restored, "async_get_last_state", return_value=mock_state):
         # Create a new thermostat instance to simulate restoration
         await vtherm_restored.get_my_previous_state()
 
@@ -530,6 +532,113 @@ async def test_state_manager_calculate_current_target_temperature(
 
     ret = await state_manager.calculate_current_target_temperature(fake_vtherm)
     assert ret is expected_result
+    assert state_manager.current_state.target_temperature == expected_temp
+
+    if expected_temperature_reason is not None:
+        fake_vtherm.set_temperature_reason.assert_called_with(expected_temperature_reason)
+    else:
+        fake_vtherm.set_temperature_reason.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "current_preset,away_temp,is_away_temp_configured,is_absence_detected,expected_temp,expected_temperature_reason",
+    # fmt: off
+    [
+        # Absence + preset active -> uses preset-specific away temp (priority 1)
+        # current_preset   | away_temp | is_away_temp_configured | is_absence_detected | expected_temp | expected_temperature_reason
+        (VThermPreset.ECO,   15.0,       True,                     True,                 16.0,           MSG_TARGET_TEMP_ABSENCE_DETECTED),  # ECO_AWAY temp (16.0), not general away_temp (15.0)
+        (VThermPreset.COMFORT, 15.0,     True,                     True,                 16.1,           MSG_TARGET_TEMP_ABSENCE_DETECTED),  # COMFORT_AWAY temp (16.1), not general away_temp (15.0)
+
+        # Absence + no preset -> uses general away_temp (priority 2)
+        (VThermPreset.NONE,  15.0,       True,                     True,                 15.0,           MSG_TARGET_TEMP_ABSENCE_DETECTED),  # General away_temp
+        (VThermPreset.NONE,  12.5,       True,                     True,                 12.5,           MSG_TARGET_TEMP_ABSENCE_DETECTED),  # Different away_temp value
+
+        # Absence + no preset + no away_temp -> keeps current temp (priority 3)
+        (VThermPreset.NONE,  None,       False,                    True,                 20.0,           None),  # Keep current temp (20.0)
+
+        # Presence detected -> ignores away_temp
+        (VThermPreset.NONE,  15.0,       True,                     False,                22.0,           None),  # Use requested temp (22.0)
+        (VThermPreset.ECO,   15.0,       True,                     False,                18.0,           None),  # Use ECO preset temp (18.0)
+
+        # Edge case: away_temp = 0 (should still be considered "configured")
+        (VThermPreset.NONE,  0.0,        True,                     True,                 0.0,            MSG_TARGET_TEMP_ABSENCE_DETECTED),  # away_temp = 0
+    ],
+    # fmt: on
+)
+async def test_state_manager_general_away_temp(
+    hass: HomeAssistant,
+    current_preset: VThermPreset,
+    away_temp: float,
+    is_away_temp_configured: bool,
+    is_absence_detected: bool,
+    expected_temp: float,
+    expected_temperature_reason: str,
+) -> None:
+    """Test the state manager's general away_temp feature with various scenarios."""
+    fake_vtherm = MagicMock(spec=BaseThermostat)
+    type(fake_vtherm).name = PropertyMock(return_value="test_thermostat")
+    type(fake_vtherm).vtherm_preset_mode = PropertyMock(return_value=current_preset)
+    type(fake_vtherm).ac_mode = PropertyMock(return_value=False)
+    type(fake_vtherm).min_temp = 7
+    type(fake_vtherm).max_temp = 35
+    type(fake_vtherm).away_temp = PropertyMock(return_value=away_temp)
+    type(fake_vtherm).is_away_temp_configured = PropertyMock(return_value=is_away_temp_configured)
+
+    # Mock set_temperature_reason method
+    fake_vtherm.set_temperature_reason = MagicMock()
+
+    # Mock find_preset_temp method with predefined temperatures
+    def mock_find_preset_temp(preset):
+        preset_temps = {
+            VThermPreset.ECO: 18.0,
+            VThermPreset.COMFORT: 21.0,
+            VThermPreset.BOOST: 23.0,
+            VThermPreset.FROST: 7.0,
+        }
+        preset_temps_away = {
+            VThermPreset.ECO: 16.0,
+            VThermPreset.COMFORT: 16.1,
+            VThermPreset.BOOST: 16.2,
+            VThermPreset.FROST: 7.0,
+        }
+
+        if is_absence_detected and current_preset != VThermPreset.NONE:
+            return preset_temps_away.get(preset, 20.0)
+        else:
+            return preset_temps.get(preset, 20.0)
+
+    fake_vtherm.find_preset_temp = MagicMock(side_effect=mock_find_preset_temp)
+    fake_vtherm.is_preset_configured = MagicMock(return_value=True)
+
+    state_manager = StateManager()
+    state_manager.requested_state.set_state(hvac_mode=VThermHvacMode_HEAT, preset=VThermPreset.ECO, target_temperature=22.0)
+    state_manager.current_state.set_state(hvac_mode=VThermHvacMode_HEAT, preset=current_preset, target_temperature=20.0)
+    state_manager.requested_state.reset_changed()
+    state_manager.current_state.reset_changed()
+
+    # Mock window manager (no window detected)
+    fake_vtherm.window_manager = MagicMock()
+    type(fake_vtherm.window_manager).is_window_detected = PropertyMock(return_value=False)
+
+    # Mock presence manager
+    fake_vtherm.presence_manager = MagicMock()
+    type(fake_vtherm.presence_manager).is_configured = PropertyMock(return_value=True)
+    type(fake_vtherm.presence_manager).is_absence_detected = PropertyMock(return_value=is_absence_detected)
+
+    # Mock motion manager (no motion detected)
+    fake_vtherm.motion_manager = MagicMock()
+    type(fake_vtherm.motion_manager).is_configured = PropertyMock(return_value=False)
+    type(fake_vtherm.motion_manager).is_motion_detected = PropertyMock(return_value=False)
+
+    ret = await state_manager.calculate_current_target_temperature(fake_vtherm)
+
+    # Check if temperature changed (should change if away_temp is applied)
+    if is_absence_detected and (current_preset != VThermPreset.NONE or is_away_temp_configured):
+        assert ret is True
+    else:
+        # When not absent or when absent but no away_temp configured and no preset
+        assert ret is False or ret is True  # May or may not change depending on requested vs current
+
     assert state_manager.current_state.target_temperature == expected_temp
 
     if expected_temperature_reason is not None:

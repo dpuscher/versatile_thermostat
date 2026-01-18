@@ -219,10 +219,12 @@
         "description": "Geben Sie einen Präsenzsensor (Status true, wenn jemand anwesend ist) und die bei Abwesenheit zu verwendenden Zieltemperaturen an.&nbsp;[![?](https://img.icons8.com/color/18/help.png)](https://github.com/jmcollin78/versatile_thermostat/blob/main/documentation/de/feature-presence.md)",
         "data": {
           "presence_sensor_entity_id": "Anwesenheitssensor",
-          "use_presence_central_config": "Verwendung der zentralen Temperaturkonfiguration bei Abwesenheit. Abwählen, um spezifische Temperaturen zu verwenden."
+          "use_presence_central_config": "Verwendung der zentralen Temperaturkonfiguration bei Abwesenheit. Abwählen, um spezifische Temperaturen zu verwenden.",
+          "away_temp": "Abwesenheitstemperatur (manuell)"
         },
         "data_description": {
-          "presence_sensor_entity_id": "Entity-ID vom Anwesenheitssensor"
+          "presence_sensor_entity_id": "Entity-ID vom Anwesenheitssensor",
+          "away_temp": "Temperatur, die eingestellt wird, wenn Abwesenheit erkannt wird und kein Preset verwendet wird (manueller Modus). Leer lassen, um die aktuelle Temperatur beizubehalten"
         }
       },
       "advanced": {

@@ -80,6 +80,7 @@ CONF_TPI_THRESHOLD_LOW = "tpi_threshold_low"
 CONF_TPI_THRESHOLD_HIGH = "tpi_threshold_high"
 CONF_PRESENCE_SENSOR = "presence_sensor_entity_id"
 CONF_PRESET_POWER = "power_temp"
+CONF_PRESET_AWAY_NO_PRESET = "away_temp"
 CONF_MINIMAL_ACTIVATION_DELAY = "minimal_activation_delay"
 CONF_MINIMAL_DEACTIVATION_DELAY = "minimal_deactivation_delay"
 CONF_TEMP_MIN = "temp_min"
@@ -338,6 +339,7 @@ ALL_CONF = (
         CONF_AUTO_TPI_HEATER_HEATING_TIME,
         CONF_AUTO_TPI_HEATER_COOLING_TIME,
         CONF_PRESENCE_SENSOR,
+        CONF_PRESET_AWAY_NO_PRESET,
         CONF_MINIMAL_ACTIVATION_DELAY,
         CONF_MINIMAL_DEACTIVATION_DELAY,
         CONF_TEMP_MIN,

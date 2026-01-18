@@ -226,10 +226,12 @@
         "description": "Donnez un capteur de présence (true si quelqu'un est présent) et les températures cibles à utiliser en cas d'absence&nbsp;[![?](https://img.icons8.com/color/18/help.png)](https://github.com/jmcollin78/versatile_thermostat/blob/main/documentation/fr/feature-presence.md)",
         "data": {
           "presence_sensor_entity_id": "Capteur de présence",
-          "use_presence_central_config": "Utiliser la configuration centrale des températures en cas d'absence. Décochez pour avoir des entités de température dédiées"
+          "use_presence_central_config": "Utiliser la configuration centrale des températures en cas d'absence. Décochez pour avoir des entités de température dédiées",
+          "away_temp": "Température d'absence (manuel)"
         },
         "data_description": {
-          "presence_sensor_entity_id": "Id d'entité du capteur de présence"
+          "presence_sensor_entity_id": "Id d'entité du capteur de présence",
+          "away_temp": "Température à définir lorsque l'absence est détectée et qu'aucun préréglage n'est utilisé (mode manuel). Laisser vide pour conserver la température actuelle"
         }
       },
       "advanced": {

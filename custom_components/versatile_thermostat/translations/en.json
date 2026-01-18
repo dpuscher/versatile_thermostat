@@ -225,10 +225,12 @@
         "description": "Presence management attributes.\nGives the a presence sensor of your home (true is someone is present) and give the corresponding temperature preset setting&nbsp;[![?](https://img.icons8.com/color/18/help.png)](https://github.com/jmcollin78/versatile_thermostat/blob/main/documentation/en/feature-presence.md)",
         "data": {
           "presence_sensor_entity_id": "Presence sensor",
-          "use_presence_central_config": "Use central presence temperature configuration. Deselect to use specific temperature entities"
+          "use_presence_central_config": "Use central presence temperature configuration. Deselect to use specific temperature entities",
+          "away_temp": "Away temperature (manual)"
         },
         "data_description": {
-          "presence_sensor_entity_id": "Presence sensor entity id"
+          "presence_sensor_entity_id": "Presence sensor entity id",
+          "away_temp": "Temperature to set when absence is detected and no preset is used (manual mode). Leave empty to keep the current temperature"
         }
       },
       "advanced": {

@@ -248,8 +248,13 @@ class StateManager:
             updated = True
 
         elif vtherm.presence_manager.is_absence_detected:
+            new_temp = None
             if vtherm.vtherm_preset_mode != VThermPreset.NONE:
                 new_temp = vtherm.find_preset_temp(vtherm.vtherm_preset_mode)
+            elif vtherm.is_away_temp_configured:
+                new_temp = vtherm.away_temp
+
+            if new_temp is not None:
                 _LOGGER.debug("%s - presence will set new target temperature: %.2f", self, new_temp)
                 self._current_state.set_target_temperature(new_temp)
                 vtherm.set_temperature_reason(MSG_TARGET_TEMP_ABSENCE_DETECTED)

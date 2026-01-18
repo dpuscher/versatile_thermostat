@@ -222,10 +222,12 @@
         "description": "Atrybuty zarządzania obecnością.\nWskazują stan sensora obecności (PRAWDA, gdy wykrywana jest czyjaś obecność) oraz odpowiednie presety temperatury&nbsp;[![?](https://img.icons8.com/color/18/help.png)](https://github.com/jmcollin78/versatile_thermostat/blob/main/documentation/pl/feature-presence.md)",
         "data": {
           "presence_sensor_entity_id": "Sensor obecności",
-          "use_presence_central_config": "Wybierz, aby użyć centralnej konfiguracji temperatury dla wykrytej obecności. Wyłącz wybór, aby użyć wybranych encji temperatury"
+          "use_presence_central_config": "Wybierz, aby użyć centralnej konfiguracji temperatury dla wykrytej obecności. Wyłącz wybór, aby użyć wybranych encji temperatury",
+          "away_temp": "Temperatura nieobecności (ręczna)"
         },
         "data_description": {
-          "presence_sensor_entity_id": "Identyfikator encji sensora obecności"
+          "presence_sensor_entity_id": "Identyfikator encji sensora obecności",
+          "away_temp": "Temperatura do ustawienia po wykryciu nieobecności, gdy nie jest używany żaden preset (tryb ręczny). Pozostaw puste, aby zachować bieżącą temperaturę"
         }
       },
       "advanced": {

@@ -213,10 +213,12 @@
         "description": "Atributy správy přítomnosti.\nUdává senzor přítomnosti vašeho domova (true znamená, že je někdo přítomen) a dává odpovídající nastavení teplotní předvolby&nbsp;[![?](https://img.icons8.com/color/18/help.png)](https://github.com/jmcollin78/versatile_thermostat/blob/main/documentation/cs/feature-presence.md)",
         "data": {
           "presence_sensor_entity_id": "Senzor přítomnosti",
-          "use_presence_central_config": "Použít centrální konfiguraci teploty přítomnosti. Odšrkněte pro použití specifických teplotních entit"
+          "use_presence_central_config": "Použít centrální konfiguraci teploty přítomnosti. Odšrkněte pro použití specifických teplotních entit",
+          "away_temp": "Teplota při nepřítomnosti (manuální)"
         },
         "data_description": {
-          "presence_sensor_entity_id": "ID entity senzoru přítomnosti"
+          "presence_sensor_entity_id": "ID entity senzoru přítomnosti",
+          "away_temp": "Teplota, která se má nastavit, když je detekována nepřítomnost a není použita žádná předvolba (manuální režim). Nechte prázdné pro zachování aktuální teploty"
         }
       },
       "advanced": {

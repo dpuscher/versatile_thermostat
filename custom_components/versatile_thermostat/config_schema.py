@@ -426,7 +426,8 @@ STEP_CENTRAL_PRESENCE_DATA_SCHEMA = vol.Schema(  # pylint: disable=invalid-name
                     INPUT_BOOLEAN_DOMAIN,
                 ]
             ),
-        )
+        ),
+        vol.Optional(CONF_PRESET_AWAY_NO_PRESET): vol.Coerce(float),
     },
 )
 

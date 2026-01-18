@@ -221,10 +221,12 @@
         "description": "Attributi di gestione della presenza.\nFornisce un sensore di presenza della tua casa (vero se qualcuno è presente) e fornisce l'impostazione predefinita della temperatura corrispondente&nbsp;[![?](https://img.icons8.com/color/18/help.png)](https://github.com/jmcollin78/versatile_thermostat/blob/main/documentation/en/feature-presence.md)",
         "data": {
           "presence_sensor_entity_id": "Sensore di presenza",
-          "use_presence_central_config": "Utilizza la configurazione centralizzata della temperatura in presenza. Deseleziona per utilizzare entità di temperatura specifiche."
+          "use_presence_central_config": "Utilizza la configurazione centralizzata della temperatura in presenza. Deseleziona per utilizzare entità di temperatura specifiche.",
+          "away_temp": "Temperatura assenza (manuale)"
         },
         "data_description": {
-          "presence_sensor_entity_id": "Entity id del sensore di presenza"
+          "presence_sensor_entity_id": "Entity id del sensore di presenza",
+          "away_temp": "Temperatura da impostare quando viene rilevata l'assenza e non viene utilizzato alcun preset (modalità manuale). Lasciare vuoto per mantenere la temperatura attuale"
         }
       },
       "advanced": {

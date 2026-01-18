@@ -1,4 +1,4 @@
-""" Test the NumberEntity taht holds the temperature of a VTherm or of a Central configuration """
+"""Test the NumberEntity taht holds the temperature of a VTherm or of a Central configuration"""
 
 # pylint: disable=wildcard-import, unused-wildcard-import, protected-access, unused-argument, line-too-long, too-many-lines
 
@@ -26,9 +26,7 @@ from .commons import *
 
 @pytest.mark.parametrize("expected_lingering_tasks", [True])
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_add_number_for_central_config(
-    hass: HomeAssistant, skip_hass_states_is_state
-):
+async def test_add_number_for_central_config(hass: HomeAssistant, skip_hass_states_is_state):
     """Test the construction of a central configuration and the
     creation and registration of the NumberEntity which holds
     the temperature initialized from config_entry"""
@@ -102,26 +100,16 @@ async def test_add_number_for_central_config(
 
         # This test is dependent to translation en.json. If translations change
         # this may fails
-        assert (
-            temp_entity.name.lower()
-            == preset_name.replace(PRESET_TEMP_SUFFIX, "")
-            .replace(PRESET_AC_SUFFIX, " ac")
-            .replace(PRESET_AWAY_SUFFIX, " away")
-            .lower()
-        )
+        assert temp_entity.name.lower() == preset_name.replace(PRESET_TEMP_SUFFIX, "").replace(PRESET_AC_SUFFIX, " ac").replace(PRESET_AWAY_SUFFIX, " away").lower()
 
         # Find temp Number into vtherm_api
-        val = vtherm_api.get_temperature_number_value(
-            config_id=central_config_entry.entry_id, preset_name=preset_name
-        )
+        val = vtherm_api.get_temperature_number_value(config_id=central_config_entry.entry_id, preset_name=preset_name)
         assert val == value
 
 
 @pytest.mark.parametrize("expected_lingering_tasks", [True])
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_add_number_for_central_config_without_temp(
-    hass: HomeAssistant, skip_hass_states_is_state
-):
+async def test_add_number_for_central_config_without_temp(hass: HomeAssistant, skip_hass_states_is_state):
     """Test the construction of a central configuration and the
     creation and registration of the NumberEntity which holds
     the temperature not intialized from confif_entry.
@@ -197,26 +185,16 @@ async def test_add_number_for_central_config_without_temp(
 
         # This test is dependent to translation en.json. If translations change
         # this may fails
-        assert (
-            temp_entity.name.lower()
-            == preset_name.replace(PRESET_TEMP_SUFFIX, "")
-            .replace(PRESET_AC_SUFFIX, " ac")
-            .replace(PRESET_AWAY_SUFFIX, " away")
-            .lower()
-        )
+        assert temp_entity.name.lower() == preset_name.replace(PRESET_TEMP_SUFFIX, "").replace(PRESET_AC_SUFFIX, " ac").replace(PRESET_AWAY_SUFFIX, " away").lower()
 
         # Find temp Number into vtherm_api
-        val = vtherm_api.get_temperature_number_value(
-            config_id=central_config_entry.entry_id, preset_name=preset_name
-        )
+        val = vtherm_api.get_temperature_number_value(config_id=central_config_entry.entry_id, preset_name=preset_name)
         assert val == value
 
 
 @pytest.mark.parametrize("expected_lingering_tasks", [True])
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_add_number_for_central_config_without_temp_ac_mode(
-    hass: HomeAssistant, skip_hass_states_is_state
-):
+async def test_add_number_for_central_config_without_temp_ac_mode(hass: HomeAssistant, skip_hass_states_is_state):
     """Test the construction of a central configuration and the
     creation and registration of the NumberEntity which holds
     the temperature not intialized from confif_entry.
@@ -293,26 +271,16 @@ async def test_add_number_for_central_config_without_temp_ac_mode(
 
         # This test is dependent to translation en.json. If translations change
         # this may fails
-        assert (
-            temp_entity.name.lower()
-            == preset_name.replace(PRESET_TEMP_SUFFIX, "")
-            .replace(PRESET_AC_SUFFIX, " ac")
-            .replace(PRESET_AWAY_SUFFIX, " away")
-            .lower()
-        )
+        assert temp_entity.name.lower() == preset_name.replace(PRESET_TEMP_SUFFIX, "").replace(PRESET_AC_SUFFIX, " ac").replace(PRESET_AWAY_SUFFIX, " away").lower()
 
         # Find temp Number into vtherm_api
-        val = vtherm_api.get_temperature_number_value(
-            config_id=central_config_entry.entry_id, preset_name=preset_name
-        )
+        val = vtherm_api.get_temperature_number_value(config_id=central_config_entry.entry_id, preset_name=preset_name)
         assert val == value
 
 
 @pytest.mark.parametrize("expected_lingering_tasks", [True])
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_add_number_for_central_config_without_temp_restore(
-    hass: HomeAssistant, skip_hass_states_is_state
-):
+async def test_add_number_for_central_config_without_temp_restore(hass: HomeAssistant, skip_hass_states_is_state):
     """Test the construction of a central configuration and the
     creation and registration of the NumberEntity which holds
     the temperature not intialized from confif_entry"""
@@ -393,26 +361,16 @@ async def test_add_number_for_central_config_without_temp_restore(
 
         # This test is dependent to translation en.json. If translations change
         # this may fails
-        assert (
-            temp_entity.name.lower()
-            == preset_name.replace(PRESET_TEMP_SUFFIX, "")
-            .replace(PRESET_AC_SUFFIX, " ac")
-            .replace(PRESET_AWAY_SUFFIX, " away")
-            .lower()
-        )
+        assert temp_entity.name.lower() == preset_name.replace(PRESET_TEMP_SUFFIX, "").replace(PRESET_AC_SUFFIX, " ac").replace(PRESET_AWAY_SUFFIX, " away").lower()
 
         # Find temp Number into vtherm_api
-        val = vtherm_api.get_temperature_number_value(
-            config_id=central_config_entry.entry_id, preset_name=preset_name
-        )
+        val = vtherm_api.get_temperature_number_value(config_id=central_config_entry.entry_id, preset_name=preset_name)
         assert val == value
 
 
 @pytest.mark.parametrize("expected_lingering_tasks", [True])
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_add_number_for_over_switch_use_central(
-    hass: HomeAssistant, skip_hass_states_is_state
-):
+async def test_add_number_for_over_switch_use_central(hass: HomeAssistant, skip_hass_states_is_state):
     """Test the construction of a over switch vtherm with
     use central config for PRESET and PRESENCE.
     It also have old temp config value which should be not used.
@@ -486,16 +444,12 @@ async def test_add_number_for_over_switch_use_central(
         assert temp_entity is None
 
         # Find temp Number into vtherm_api
-        val = vtherm_api.get_temperature_number_value(
-            config_id=vtherm_entry.entry_id, preset_name=preset_name
-        )
+        val = vtherm_api.get_temperature_number_value(config_id=vtherm_entry.entry_id, preset_name=preset_name)
         assert val is None
 
 
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_add_number_for_over_switch_use_central_presence(
-    hass: HomeAssistant, skip_hass_states_is_state, init_central_config
-):
+async def test_add_number_for_over_switch_use_central_presence(hass: HomeAssistant, skip_hass_states_is_state, init_central_config):
     """Test the construction of a over switch vtherm with
     use central config for PRESET and PRESENCE.
     It also have old temp config value which should be not used.
@@ -565,13 +519,7 @@ async def test_add_number_for_over_switch_use_central_presence(
 
         # This test is dependent to translation en.json. If translations change
         # this may fails
-        assert (
-            temp_entity.name.lower()
-            == preset_name.replace(PRESET_TEMP_SUFFIX, "")
-            .replace(PRESET_AC_SUFFIX, " ac")
-            .replace(PRESET_AWAY_SUFFIX, " away")
-            .lower()
-        )
+        assert temp_entity.name.lower() == preset_name.replace(PRESET_TEMP_SUFFIX, "").replace(PRESET_AC_SUFFIX, " ac").replace(PRESET_AWAY_SUFFIX, " away").lower()
 
         # Find temp Number into vtherm_api
         val = vtherm_api.get_temperature_number_value(config_id=vtherm_entry.entry_id, preset_name=preset_name + PRESET_TEMP_SUFFIX)
@@ -622,10 +570,9 @@ async def test_add_number_for_over_switch_use_central_presence(
         VThermPresetWithACAway.BOOST: temps["boost_ac_away"],
     }
 
+
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_add_number_for_over_switch_use_central_presets_and_restore(
-    hass: HomeAssistant, skip_hass_states_is_state, init_central_config
-):
+async def test_add_number_for_over_switch_use_central_presets_and_restore(hass: HomeAssistant, skip_hass_states_is_state, init_central_config):
     """Test the construction of a over switch vtherm with
     use central config for PRESET and PRESENCE.
     It also have old temp config value which should be not used.
@@ -704,13 +651,7 @@ async def test_add_number_for_over_switch_use_central_presets_and_restore(
 
         # This test is dependent to translation en.json. If translations change
         # this may fails
-        assert (
-            temp_entity.name.lower()
-            == preset_name.replace(PRESET_TEMP_SUFFIX, "")
-            .replace(PRESET_AC_SUFFIX, " ac")
-            .replace(PRESET_AWAY_SUFFIX, " away")
-            .lower()
-        )
+        assert temp_entity.name.lower() == preset_name.replace(PRESET_TEMP_SUFFIX, "").replace(PRESET_AC_SUFFIX, " ac").replace(PRESET_AWAY_SUFFIX, " away").lower()
 
         # Find temp Number into vtherm_api
         val = vtherm_api.get_temperature_number_value(
@@ -763,9 +704,7 @@ async def test_add_number_for_over_switch_use_central_presets_and_restore(
 
 
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_change_central_config_temperature(
-    hass: HomeAssistant, skip_hass_states_is_state, init_central_config
-):
+async def test_change_central_config_temperature(hass: HomeAssistant, skip_hass_states_is_state, init_central_config):
     """Test the construction of a over valve vtherm with
     use central config for PRESET and PRESENCE.
     When changing the central configuration temperature, the VTherm
@@ -801,9 +740,7 @@ async def test_change_central_config_temperature(
     )
 
     # Their is nothing to restore so temp values should be initialized with default values
-    vtherm: BaseThermostat = await create_thermostat(
-        hass, vtherm_entry, "climate.theovervalvevtherm"
-    )
+    vtherm: BaseThermostat = await create_thermostat(hass, vtherm_entry, "climate.theovervalvevtherm")
 
     assert vtherm.use_central_config_temperature is True
 
@@ -837,9 +774,7 @@ async def test_change_central_config_temperature(
     )
 
     # Their is nothing to restore so temp values should be initialized with default values
-    vtherm2: BaseThermostat = await create_thermostat(
-        hass, vtherm2_entry, "climate.theovervalvevtherm2"
-    )
+    vtherm2: BaseThermostat = await create_thermostat(hass, vtherm2_entry, "climate.theovervalvevtherm2")
 
     assert vtherm2.use_central_config_temperature is False
 
@@ -851,13 +786,9 @@ async def test_change_central_config_temperature(
         NUMBER_DOMAIN,
     )
     assert not temp_entity
-    assert (
-        vtherm.find_preset_temp(preset_name) == 19.1
-    )  # 19.1 is the value of the central_config boost preset temp
+    assert vtherm.find_preset_temp(preset_name) == 19.1  # 19.1 is the value of the central_config boost preset temp
 
-    assert (
-        vtherm2.find_preset_temp(preset_name) == 15
-    )  # 15 is the min temp which is the default
+    assert vtherm2.find_preset_temp(preset_name) == 15  # 15 is the min temp which is the default
 
     # 2. change the central_config temp Number entity value
     temp_entity = search_entity(
@@ -877,15 +808,11 @@ async def test_change_central_config_temperature(
 
     assert vtherm.find_preset_temp(preset_name) == 20.3
     # No change for VTherm 2
-    assert (
-        vtherm2.find_preset_temp(preset_name) == 15
-    )  # 15 is the min temp which is the default
+    assert vtherm2.find_preset_temp(preset_name) == 15  # 15 is the min temp which is the default
 
 
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_change_vtherm_temperature(
-    hass: HomeAssistant, skip_hass_states_is_state, init_central_config
-):
+async def test_change_vtherm_temperature(hass: HomeAssistant, skip_hass_states_is_state, init_central_config):
     """Test the construction of a over valve vtherm with
     use central config for PRESET and PRESENCE.
     When changing the central configuration temperature, the VTherm
@@ -919,9 +846,7 @@ async def test_change_vtherm_temperature(
     )
 
     # Their is nothing to restore so temp values should be initialized with default values
-    vtherm: BaseThermostat = await create_thermostat(
-        hass, vtherm_entry, "climate.theovervalvevtherm"
-    )
+    vtherm: BaseThermostat = await create_thermostat(hass, vtherm_entry, "climate.theovervalvevtherm")
 
     assert vtherm.use_central_config_temperature is True
 
@@ -955,9 +880,7 @@ async def test_change_vtherm_temperature(
     )
 
     # Their is nothing to restore so temp values should be initialized with default values
-    vtherm2: BaseThermostat = await create_thermostat(
-        hass, vtherm2_entry, "climate.theovervalvevtherm2"
-    )
+    vtherm2: BaseThermostat = await create_thermostat(hass, vtherm2_entry, "climate.theovervalvevtherm2")
 
     assert vtherm2.use_central_config_temperature is False
 
@@ -969,13 +892,9 @@ async def test_change_vtherm_temperature(
         NUMBER_DOMAIN,
     )
     assert not temp_entity
-    assert (
-        vtherm.find_preset_temp(preset_name) == 19.1
-    )  # 19.1 is the value of the central_config boost preset temp
+    assert vtherm.find_preset_temp(preset_name) == 19.1  # 19.1 is the value of the central_config boost preset temp
 
-    assert (
-        vtherm2.find_preset_temp(preset_name) == 15
-    )  # 15 is the min temp which is the default
+    assert vtherm2.find_preset_temp(preset_name) == 15  # 15 is the min temp which is the default
 
     # 2. change the preset of the VTherms to Boost
     await vtherm.async_set_preset_mode(VThermPreset.BOOST)
@@ -1001,9 +920,7 @@ async def test_change_vtherm_temperature(
 
     assert vtherm.find_preset_temp(preset_name) == 20.3
     # No change for VTherm 2
-    assert (
-        vtherm2.find_preset_temp(preset_name) == 15
-    )  # 15 is the min temp which is the default
+    assert vtherm2.find_preset_temp(preset_name) == 15  # 15 is the min temp which is the default
 
     # the current target temp should change for vtherm 1 but not for vtherm2
     await wait_for_local_condition(lambda: vtherm.target_temperature == 20.3)
@@ -1011,9 +928,7 @@ async def test_change_vtherm_temperature(
 
 
 @pytest.mark.parametrize("expected_lingering_timers", [True])
-async def test_change_vtherm_temperature_with_presence(
-    hass: HomeAssistant, skip_hass_states_is_state, init_central_config
-):
+async def test_change_vtherm_temperature_with_presence(hass: HomeAssistant, skip_hass_states_is_state, init_central_config):
     """Test the construction of a over valve vtherm with
     no central config for PRESET and PRESENCE.
     When changing the Vtherm temperature, the VTherm
@@ -1051,15 +966,11 @@ async def test_change_vtherm_temperature_with_presence(
     )
 
     # Their is nothing to restore so temp values should be initialized with default values
-    vtherm: BaseThermostat = await create_thermostat(
-        hass, vtherm_entry, "climate.theovervalvevtherm"
-    )
+    vtherm: BaseThermostat = await create_thermostat(hass, vtherm_entry, "climate.theovervalvevtherm")
     assert vtherm.use_central_config_temperature is False
     await vtherm.async_set_hvac_mode(VThermHvacMode_COOL)
     await vtherm.async_set_preset_mode(VThermPreset.BOOST)
-    await send_presence_change_event(
-        vtherm, STATE_ON, STATE_OFF, NowClass.get_now(hass), True
-    )
+    await send_presence_change_event(vtherm, STATE_ON, STATE_OFF, NowClass.get_now(hass), True)
     assert vtherm.target_temperature == 30  # default value
 
     # Creates another VTherm which is NOT binded to central configuration
@@ -1091,9 +1002,7 @@ async def test_change_vtherm_temperature_with_presence(
     )
 
     # Their is nothing to restore so temp values should be initialized with default values
-    vtherm2: BaseThermostat = await create_thermostat(
-        hass, vtherm2_entry, "climate.theovervalvevtherm2"
-    )
+    vtherm2: BaseThermostat = await create_thermostat(hass, vtherm2_entry, "climate.theovervalvevtherm2")
     assert vtherm2.use_central_config_temperature is True
 
     # 1. Temp Number should be present cause no central config mode
@@ -1131,9 +1040,7 @@ async def test_change_vtherm_temperature_with_presence(
     assert vtherm.target_temperature == 30  # default value
 
     # No change for VTherm 2
-    assert (
-        vtherm2.find_preset_temp(preset_name) == 19.1
-    )  # 15 is the min temp which is the default
+    assert vtherm2.find_preset_temp(preset_name) == 19.1  # 15 is the min temp which is the default
 
     # 3. We change now the current preset temp
     temp_entity = search_entity(
@@ -1154,3 +1061,211 @@ async def test_change_vtherm_temperature_with_presence(
     # the target should have been change
     assert vtherm.find_preset_temp(preset_name) == 20.3
     assert vtherm.target_temperature == 20.3  # default value
+
+
+@pytest.mark.parametrize("expected_lingering_tasks", [True])
+@pytest.mark.parametrize("expected_lingering_timers", [True])
+async def test_add_number_for_central_config_away_temp(hass: HomeAssistant, skip_hass_states_is_state):
+    """Test the creation of away_temp NumberEntity for central configuration"""
+
+    vtherm_api: VersatileThermostatAPI = VersatileThermostatAPI.get_vtherm_api(hass)
+
+    away_temp_value = 14.5
+
+    central_config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="TheCentralConfigMockName",
+        unique_id="centralConfigUniqueId",
+        data={
+            CONF_NAME: CENTRAL_CONFIG_NAME,
+            CONF_THERMOSTAT_TYPE: CONF_THERMOSTAT_CENTRAL_CONFIG,
+            CONF_EXTERNAL_TEMP_SENSOR: "sensor.mock_central_ext_temp_sensor",
+            CONF_TEMP_MIN: 7,
+            CONF_TEMP_MAX: 35,
+            CONF_USE_PRESENCE_FEATURE: True,
+            CONF_PRESET_AWAY_NO_PRESET: away_temp_value,
+        },
+    )
+
+    central_config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(central_config_entry.entry_id)
+    assert central_config_entry.state is ConfigEntryState.LOADED
+
+    # Search for away_temp NumberEntity
+    temp_entity = search_entity(
+        hass,
+        "number.central_configuration_away_temp",
+        NUMBER_DOMAIN,
+    )
+    assert temp_entity
+    assert temp_entity.state == away_temp_value
+    assert temp_entity.name.lower() == "away"
+
+    # Find away_temp Number in vtherm_api
+    val = vtherm_api.get_temperature_number_value(config_id=central_config_entry.entry_id, preset_name=CONF_PRESET_AWAY_NO_PRESET)
+    assert val == away_temp_value
+
+    # Test updating the away_temp value
+    await temp_entity.async_set_native_value(12.0)
+    assert temp_entity.value == 12.0
+    await asyncio.sleep(0.1)
+
+    # Verify the updated value is reflected in vtherm_api
+    val = vtherm_api.get_temperature_number_value(config_id=central_config_entry.entry_id, preset_name=CONF_PRESET_AWAY_NO_PRESET)
+    assert val == 12.0
+
+
+@pytest.mark.parametrize("expected_lingering_tasks", [True])
+@pytest.mark.parametrize("expected_lingering_timers", [True])
+async def test_add_number_for_non_central_config_away_temp(hass: HomeAssistant, skip_hass_states_is_state):
+    """Test the creation of away_temp NumberEntity for non-central configuration
+    when not using central presence config"""
+
+    away_temp_value = 13.5
+
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="TheOverSwitchMockName",
+        unique_id="uniqueId",
+        data={
+            CONF_NAME: "TheOverSwitchMockName",
+            CONF_THERMOSTAT_TYPE: CONF_THERMOSTAT_SWITCH,
+            CONF_TEMP_SENSOR: "sensor.mock_temp_sensor",
+            CONF_EXTERNAL_TEMP_SENSOR: "sensor.mock_ext_temp_sensor",
+            CONF_CYCLE_MIN: 5,
+            CONF_TEMP_MIN: 7,
+            CONF_TEMP_MAX: 35,
+            CONF_USE_WINDOW_FEATURE: False,
+            CONF_USE_MOTION_FEATURE: False,
+            CONF_USE_POWER_FEATURE: False,
+            CONF_USE_PRESENCE_FEATURE: True,
+            CONF_USE_PRESENCE_CENTRAL_CONFIG: False,  # Not using central presence config
+            CONF_PRESET_AWAY_NO_PRESET: away_temp_value,
+            CONF_HEATER: "switch.mock_switch",
+            CONF_PROP_FUNCTION: PROPORTIONAL_FUNCTION_TPI,
+            CONF_TPI_COEF_INT: 0.3,
+            CONF_TPI_COEF_EXT: 0.01,
+            CONF_MINIMAL_ACTIVATION_DELAY: 30,
+            CONF_SECURITY_DELAY_MIN: 5,
+            CONF_SECURITY_MIN_ON_PERCENT: 0.3,
+            CONF_PRESET_POWER: 12,
+        },
+    )
+
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    assert entry.state is ConfigEntryState.LOADED
+
+    # Search for away_temp NumberEntity
+    temp_entity = search_entity(
+        hass,
+        "number.theoverswitch_mockname_away_temp",
+        NUMBER_DOMAIN,
+    )
+    assert temp_entity
+    assert temp_entity.state == away_temp_value
+
+    # Test updating the away_temp value
+    await temp_entity.async_set_native_value(11.5)
+    assert temp_entity.value == 11.5
+    await asyncio.sleep(0.1)
+
+    # Verify the value is updated in the thermostat entity
+    vtherm: BaseThermostat = search_entity(hass, "climate.theoverswitch_mockname", "climate")
+    assert vtherm
+    assert vtherm.away_temp == 11.5
+
+
+@pytest.mark.parametrize("expected_lingering_tasks", [True])
+@pytest.mark.parametrize("expected_lingering_timers", [True])
+async def test_no_number_for_away_temp_when_using_central_presence_config(hass: HomeAssistant, skip_hass_states_is_state):
+    """Test that away_temp NumberEntity is NOT created when using central presence config"""
+
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="TheOverSwitchMockName",
+        unique_id="uniqueId",
+        data={
+            CONF_NAME: "TheOverSwitchMockName",
+            CONF_THERMOSTAT_TYPE: CONF_THERMOSTAT_SWITCH,
+            CONF_TEMP_SENSOR: "sensor.mock_temp_sensor",
+            CONF_EXTERNAL_TEMP_SENSOR: "sensor.mock_ext_temp_sensor",
+            CONF_CYCLE_MIN: 5,
+            CONF_TEMP_MIN: 7,
+            CONF_TEMP_MAX: 35,
+            CONF_USE_WINDOW_FEATURE: False,
+            CONF_USE_MOTION_FEATURE: False,
+            CONF_USE_POWER_FEATURE: False,
+            CONF_USE_PRESENCE_FEATURE: True,
+            CONF_USE_PRESENCE_CENTRAL_CONFIG: True,  # Using central presence config
+            CONF_PRESET_AWAY_NO_PRESET: 13.5,  # This should be ignored
+            CONF_HEATER: "switch.mock_switch",
+            CONF_PROP_FUNCTION: PROPORTIONAL_FUNCTION_TPI,
+            CONF_TPI_COEF_INT: 0.3,
+            CONF_TPI_COEF_EXT: 0.01,
+            CONF_MINIMAL_ACTIVATION_DELAY: 30,
+            CONF_SECURITY_DELAY_MIN: 5,
+            CONF_SECURITY_MIN_ON_PERCENT: 0.3,
+            CONF_PRESET_POWER: 12,
+        },
+    )
+
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    assert entry.state is ConfigEntryState.LOADED
+
+    # Search for away_temp NumberEntity - should NOT exist
+    temp_entity = search_entity(
+        hass,
+        "number.theoverswitch_mockname_away_temp",
+        NUMBER_DOMAIN,
+    )
+    # The entity should not be created when using central presence config
+    assert temp_entity is None
+
+
+@pytest.mark.parametrize("expected_lingering_tasks", [True])
+@pytest.mark.parametrize("expected_lingering_timers", [True])
+async def test_no_number_for_away_temp_when_presence_feature_disabled(hass: HomeAssistant, skip_hass_states_is_state):
+    """Test that away_temp NumberEntity is NOT created when presence feature is disabled"""
+
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="TheOverSwitchMockName",
+        unique_id="uniqueId",
+        data={
+            CONF_NAME: "TheOverSwitchMockName",
+            CONF_THERMOSTAT_TYPE: CONF_THERMOSTAT_SWITCH,
+            CONF_TEMP_SENSOR: "sensor.mock_temp_sensor",
+            CONF_EXTERNAL_TEMP_SENSOR: "sensor.mock_ext_temp_sensor",
+            CONF_CYCLE_MIN: 5,
+            CONF_TEMP_MIN: 7,
+            CONF_TEMP_MAX: 35,
+            CONF_USE_WINDOW_FEATURE: False,
+            CONF_USE_MOTION_FEATURE: False,
+            CONF_USE_POWER_FEATURE: False,
+            CONF_USE_PRESENCE_FEATURE: False,  # Presence feature disabled
+            CONF_PRESET_AWAY_NO_PRESET: 13.5,  # This should be ignored
+            CONF_HEATER: "switch.mock_switch",
+            CONF_PROP_FUNCTION: PROPORTIONAL_FUNCTION_TPI,
+            CONF_TPI_COEF_INT: 0.3,
+            CONF_TPI_COEF_EXT: 0.01,
+            CONF_MINIMAL_ACTIVATION_DELAY: 30,
+            CONF_SECURITY_DELAY_MIN: 5,
+            CONF_SECURITY_MIN_ON_PERCENT: 0.3,
+            CONF_PRESET_POWER: 12,
+        },
+    )
+
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    assert entry.state is ConfigEntryState.LOADED
+
+    # Search for away_temp NumberEntity - should NOT exist
+    temp_entity = search_entity(
+        hass,
+        "number.theoverswitch_mockname_away_temp",
+        NUMBER_DOMAIN,
+    )
+    # The entity should not be created when presence feature is disabled
+    assert temp_entity is None

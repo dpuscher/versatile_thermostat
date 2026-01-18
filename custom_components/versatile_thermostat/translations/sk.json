@@ -226,10 +226,12 @@
         "description": "Atribúty správy prítomnosti.\nPoskytuje senzor prítomnosti vášho domova (pravda, ak je niekto prítomný).\nPotom zadajte buď predvoľbu, ktorá sa má použiť, keď je senzor prítomnosti nepravdivý, alebo posun teploty, ktorý sa má použiť.\nAk je zadaná predvoľba, posun sa nepoužije.\nAk sa nepoužije, ponechajte zodpovedajúce entity_id prázdne.",
         "data": {
           "presence_sensor_entity_id": "Senzora prítomnosti",
-          "use_presence_central_config": "Použite konfiguráciu centrálnej prítomnosti teploty. Ak chcete použiť špecifické teplotné entity, zrušte výber"
+          "use_presence_central_config": "Použite konfiguráciu centrálnej prítomnosti teploty. Ak chcete použiť špecifické teplotné entity, zrušte výber",
+          "away_temp": "Teplota neprítomnosti (manuálna)"
         },
         "data_description": {
-          "presence_sensor_entity_id": "ID entity senzora prítomnosti"
+          "presence_sensor_entity_id": "ID entity senzora prítomnosti",
+          "away_temp": "Teplota, ktorá sa má nastaviť, keď je zistená neprítomnosť a nepoužíva sa žiadna predvoľba (manuálny režim). Nechajte prázdne pre zachovanie aktuálnej teploty"
         }
       },
       "advanced": {
